@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daily Illustration Prompt</title>
+  <style>
+    :root{
+      --bg:#0b0c0f;
+      --panel:#101218;
+      --panel2:#0f1116;
+      --text:#e8e8ea;
+      --muted:#a8abb4;
+      --line:#242733;
+      --accent:#e8e8ea;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans JP", sans-serif;
+      background: linear-gradient(180deg, var(--bg), #07080a);
+      color:var(--text);
+      line-height:1.5;
+      letter-spacing:.2px;
+    }
+    .wrap{
+      max-width: 980px;
+      margin: 24px auto 40px;
+      padding: 0 16px;
+    }
+    header{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:16px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, var(--panel), var(--panel2));
+      padding:16px;
+      box-shadow: var(--shadow);
+    }
+    h1{
+      margin:0;
+      font-size:18px;
+      font-weight:600;
+    }
+    .meta{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-end;
+      gap:6px;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .rule{
+      margin-top:12px;
+      border:1px solid var(--line);
+      background: #0f1116;
+      padding:12px 16px;
+      box-shadow: var(--shadow);
+      font-size:13px;
+      color:var(--muted);
+    }
+    .rule b{ color:var(--text); font-weight:600; }
+    .grid{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap:12px;
+    }
+    .card{
+      border:1px solid var(--line);
+      background: #0f1116;
+      padding:14px;
+      box-shadow: var(--shadow);
+      min-height: 160px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .card h2{
+      margin:0;
+      font-size:14px;
+      font-weight:600;
+      letter-spacing:.3px;
+    }
+    .desc{
+      margin:0;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .actions{
+      margin-top:auto;
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    button, a.btn, select{
+      appearance:none;
+      border:1px solid var(--line);
+      background:#0b0c10;
+      color:var(--text);
+      padding:10px 12px;
+      font-size:13px;
+      border-radius:0; /* 直角 */
+      cursor:pointer;
+      text-decoration:none;
+      line-height:1;
+    }
+    button:hover, a.btn:hover, select:hover{
+      border-color:#3a3f52;
+    }
+    button:active, a.btn:active{
+      transform: translateY(1px);
+    }
+    select{
+      padding-right:34px;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+        linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+      background-position:
+        calc(100% - 16px) 50%,
+        calc(100% - 11px) 50%;
+      background-size:5px 5px, 5px 5px;
+      background-repeat:no-repeat;
+    }
+    .row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      margin-top:10px;
+    }
+    .pill{
+      border:1px solid var(--line);
+      padding:8px 10px;
+      border-radius:0;
+      color:var(--muted);
+      font-size:12px;
+      background:#0b0c10;
+    }
+    code{
+      background:#0b0c10;
+      border:1px solid var(--line);
+      padding:2px 6px;
+      border-radius:0;
+      color:var(--text);
+    }
+    footer{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .hint{
+      display:none;
+      margin-top:8px;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      background:#0b0c10;
+      color:var(--muted);
+      font-size:12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>今日のイラストお題</h1>
+        <div class="row">
+          <span class="pill" id="date"></span>
+          <span class="pill">運用：出たもの即採用</span>
+        </div>
+      </div>
+      <div class="meta">
+        <div>推奨：このページをシークレットで開く</div>
+        <div>（Pinterestの“ガチャ感”が増えやすい）</div>
+      </div>
+    </header>
+
+    <div class="rule">
+      <b>採用ルール（迷わない用）</b><br>
+      ① Posemaniacs：最初に出たポーズ<br>
+      ② Coolors：スペース1回で出た5色を採用<br>
+      ③ Pinterest：検索 → 1回リロード → 最初に目に入った1枚<br>
+      ④ WEAR（たまに）：トップを1スクロール → 目に入ったコーデ採用
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>ポーズ：Posemaniacs</h2>
+        <p class="desc">秒数ドローイングも可。最初に出たポーズを採用。</p>
+        <div class="actions">
+          <a class="btn" href="https://www.posemaniacs.com/" target="_blank" rel="noopener">開く</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>色味：Coolors（5色）</h2>
+        <p class="desc">スペースで再生成。気に入った色はロック。</p>
+        <div class="actions">
+          <a class="btn" href="https://coolors.co/generate" target="_blank" rel="noopener">開く</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>服装：Pinterest</h2>
+        <p class="desc">検索語を切替可（世界観ブレにくい＆飽きにくい）。</p>
+        <div class="actions">
+          <select id="pinQuery">
+            <option value="fashion">fashion</option>
+            <option value="street fashion">street fashion</option>
+            <option value="techwear">techwear</option>
+            <option value="vintage fashion">vintage fashion</option>
+            <option value="fashion editorial">fashion editorial</option>
+            <option value="minimal outfit">minimal outfit</option>
+          </select>
+          <a class="btn" id="pinterestLink" href="#" target="_blank" rel="noopener">検索を開く</a>
+          <button id="toggleHint">メモ</button>
+        </div>
+        <div id="hint" class="hint">
+          Pinterestは「ログアウト/シークレット」だと学習が効きにくく、引きが散りやすい。<br>
+          ルールを固定したいなら：<code>1回リロード</code>して、最初に目に入った1枚を採用。
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>服装（たまに）：WEAR</h2>
+        <p class="desc">現実寄りのコーデ参照。トップを1スクロールして採用。</p>
+        <div class="actions">
+          <a class="btn" href="https://wear.jp/" target="_blank" rel="noopener">開く</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>まとめて開く</h2>
+        <p class="desc">ポップアップが止められたら個別ボタンでOK。</p>
+        <div class="actions">
+          <button id="openAll">3つ開く</button>
+          <button id="openAllPlusWear">+ WEARも開く</button>
+        </div>
+        <p class="desc" style="margin-top:8px;">※Pinterestは選択中の検索語で開く</p>
+      </div>
+
+      <div class="card">
+        <h2>今日のメモ欄（任意）</h2>
+        <p class="desc">採用したものを貼るだけ用（コピペ用）。</p>
+        <div class="actions" style="width:100%;">
+          <textarea id="memo" rows="5" style="
+            width:100%; border:1px solid var(--line); background:#0b0c10; color:var(--text);
+            border-radius:0; padding:10px; font-size:12px; resize:vertical;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Tip：Pinterest/WEARは“全部再現”しなくてOK。<br>
+      <b>シルエット</b>＋<b>主役アイテム1つ</b>＋<b>小物1つ</b>だけ拾うと続く。
+    </footer>
+  </div>
+
+  <script>
+    // Date
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    document.getElementById("date").textContent = `DATE: ${y}-${m}-${day}`;
+
+    // Pinterest URL builder
+    const pinSelect = document.getElementById("pinQuery");
+    const pinLink = document.getElementById("pinterestLink");
+
+    function getPinterestUrl(q){
+      return `https://www.pinterest.com/search/pins/?q=${encodeURIComponent(q)}`;
+    }
+    function syncPinterestLink(){
+      const q = pinSelect.value;
+      pinLink.href = getPinterestUrl(q);
+      pinLink.textContent = `「${q}」を開く`;
+    }
+    pinSelect.addEventListener("change", syncPinterestLink);
+    syncPinterestLink();
+
+    // Open buttons
+    const poseUrl = "https://www.posemaniacs.com/";
+    const coolorsUrl = "https://coolors.co/generate";
+    const wearUrl = "https://wear.jp/";
+
+    document.getElementById("openAll").addEventListener("click", () => {
+      window.open(poseUrl, "_blank", "noopener");
+      window.open(coolorsUrl, "_blank", "noopener");
+      window.open(getPinterestUrl(pinSelect.value), "_blank", "noopener");
+    });
+
+    document.getElementById("openAllPlusWear").addEventListener("click", () => {
+      window.open(poseUrl, "_blank", "noopener");
+      window.open(coolorsUrl, "_blank", "noopener");
+      window.open(getPinterestUrl(pinSelect.value), "_blank", "noopener");
+      window.open(wearUrl, "_blank", "noopener");
+    });
+
+    // Hint toggle
+    document.getElementById("toggleHint").addEventListener("click", () => {
+      const el = document.getElementById("hint");
+      el.style.display = (el.style.display === "none" || !el.style.display) ? "block" : "none";
+    });
+
+    // Memo seed
+    const memo = document.getElementById("memo");
+    memo.placeholder =
+`採用メモ（任意）
+Pose:
+Colors:
+Outfit (Pinterest/WEAR):
+Notes:`;
+  </script>
+</body>
+</html>
